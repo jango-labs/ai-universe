@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Universe design system: specimen v0.1</title>
+<link rel="stylesheet" href="tokens/aiu-tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--aiu-canvas);color:var(--aiu-text-2);font:400 14px/1.5 var(--aiu-font-ui)}
+a{color:var(--aiu-ice)}
+:focus-visible{outline:var(--aiu-focus);outline-offset:var(--aiu-focus-offset);border-radius:4px}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 24px 96px}
+h1,h2,h3{color:var(--aiu-text);font-weight:500;margin:0}
+h1{font:400 clamp(2rem,1.2rem+3vw,3.4rem)/1 var(--aiu-font-display);letter-spacing:-.045em}
+h2{font-size:20px;letter-spacing:-.02em;margin:56px 0 6px} h2+p{margin:0 0 20px;max-width:64ch;color:var(--aiu-text-3)}
+.label{font:500 11px/1.2 var(--aiu-font-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--aiu-text-2)}
+.mono{font-family:var(--aiu-font-mono)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.panel{background:var(--aiu-panel);border:1px solid var(--aiu-line);border-radius:var(--aiu-r-panel);padding:16px}
+.sw{border:1px solid var(--aiu-line);border-radius:var(--aiu-r-control);overflow:hidden;font-size:12px}.sw i{display:block;height:44px}.sw span{display:block;padding:6px 8px;background:var(--aiu-panel);color:var(--aiu-text-2)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;height:var(--aiu-control-h);padding:0 14px;border-radius:var(--aiu-r-control);border:1px solid var(--aiu-line-strong);background:var(--aiu-raised);color:var(--aiu-text);font:500 13px var(--aiu-font-ui);cursor:pointer;transition:background var(--aiu-d-fast) var(--aiu-ease)}
+.btn:hover{background:var(--aiu-hover)}.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--aiu-gradient-cta);color:#0b1f1e;border:0;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--aiu-text-2)}.btn.ghost:hover{color:var(--aiu-text);background:var(--aiu-panel)}
+.btn.danger{background:transparent;color:var(--aiu-danger);border-color:var(--aiu-line-strong)}
+.btn[disabled],.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+.btn.loading::after{content:"";width:12px;height:12px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* inputs */
+.field{display:grid;gap:6px;max-width:320px}.field input,.field select,.field textarea,.search input{height:var(--aiu-control-h);background:var(--aiu-panel);border:1px solid var(--aiu-line-strong);border-radius:var(--aiu-r-control);color:var(--aiu-text);padding:0 10px;font:400 14px var(--aiu-font-ui);width:100%}
+.field textarea{height:80px;padding:8px 10px}.field input::placeholder{color:var(--aiu-text-3)}
+.field input:focus-visible{outline:var(--aiu-focus);outline-offset:1px;border-color:var(--aiu-aqua)}
+.field input[aria-invalid=true]{border-color:var(--aiu-danger)}.field .err{color:var(--aiu-danger);font-size:12px}.field .hint{color:var(--aiu-text-3);font-size:12px}
+.search{position:relative;max-width:420px}.search input{padding-left:32px}.search kbd{position:absolute;right:8px;top:7px;font:500 11px var(--aiu-font-mono);color:var(--aiu-text-3);border:1px solid var(--aiu-line-strong);border-radius:4px;padding:0 5px}.search:before{content:"⌕";position:absolute;left:10px;top:5px;color:var(--aiu-text-3)}
+/* status */
+.status{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:var(--aiu-r-control);font:500 11px var(--aiu-font-ui);letter-spacing:.06em;text-transform:uppercase;border:1px solid currentColor;background:transparent}
+.status.ok{color:var(--aiu-ok);background:var(--aiu-ok-soft)}.status.warn{color:var(--aiu-warn);background:var(--aiu-warn-soft)}.status.danger{color:var(--aiu-danger);background:var(--aiu-danger-soft)}.status.info{color:var(--aiu-info);background:var(--aiu-info-soft)}.status.idle{color:var(--aiu-text-3)}
+/* table */
+table{width:100%;border-collapse:collapse;font-size:13px}th{position:sticky;top:0;background:var(--aiu-panel);text-align:left;font:500 11px var(--aiu-font-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--aiu-text-2);padding:0 12px;height:34px;border-bottom:1px solid var(--aiu-line-strong)}
+td{padding:0 12px;height:var(--aiu-row-h);border-bottom:1px solid var(--aiu-line);color:var(--aiu-text-2)}td.num{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--aiu-font-mono);color:var(--aiu-text)}tr:hover td{background:var(--aiu-panel)}tr[aria-selected=true] td{background:var(--aiu-raised)}tr[aria-selected=true] td:first-child{box-shadow:inset 2px 0 var(--aiu-aqua)}
+/* nav */
+.topbar{display:flex;align-items:center;gap:20px;height:48px;padding:0 16px;border:1px solid var(--aiu-line);border-radius:var(--aiu-r-panel);background:var(--aiu-panel)}.topbar a{color:var(--aiu-text-2);text-decoration:none;font:500 12px var(--aiu-font-ui);letter-spacing:.12em;text-transform:uppercase;padding:14px 0;border-bottom:2px solid transparent}.topbar a[aria-current]{color:var(--aiu-text);border-color:var(--aiu-aqua)}.topbar .grow{flex:1}
+.rail{display:grid;gap:2px;width:200px}.rail a{display:flex;gap:10px;align-items:center;height:var(--aiu-control-h);padding:0 10px;border-radius:var(--aiu-r-control);color:var(--aiu-text-2);text-decoration:none;font:500 13px var(--aiu-font-ui)}.rail a:hover{background:var(--aiu-panel);color:var(--aiu-text)}.rail a[aria-current]{background:var(--aiu-raised);color:var(--aiu-text);box-shadow:inset 2px 0 var(--aiu-aqua)}
+/* dialog (static preview of the open state) */
+.dialog{max-width:420px;background:var(--aiu-raised);border:1px solid var(--aiu-line-strong);border-radius:var(--aiu-r-card);padding:20px}.dialog h3{font-size:18px;margin-bottom:6px}
+/* states */
+.skel{height:14px;border-radius:4px;background:var(--aiu-raised);margin:8px 0}.empty{display:grid;gap:8px;justify-items:start;padding:24px;border:1px dashed var(--aiu-line-strong);border-radius:var(--aiu-r-panel)}
+.banner{display:flex;gap:10px;padding:10px 12px;border-radius:var(--aiu-r-control);border:1px solid var(--aiu-danger);background:var(--aiu-danger-soft);color:var(--aiu-text)}
+.hair{height:2px;background:var(--aiu-gradient-ai);border-radius:2px;opacity:.9}
+.stageblock{padding:28px;border-radius:var(--aiu-r-stage);border:1px solid var(--aiu-line);background:radial-gradient(ellipse 70% 120% at 90% 0%,#123e49,var(--aiu-canvas) 60%);color:var(--aiu-text-2)}
+[data-theme=paper] body{}
+.paper{background:var(--aiu-canvas);padding:20px;border-radius:var(--aiu-r-card);border:1px solid var(--aiu-line)}
+.t-display{font:400 56px/1 var(--aiu-font-display);letter-spacing:-.045em;color:var(--aiu-text)}.t-h1{font:500 36px/1.05 var(--aiu-font-ui);letter-spacing:-.02em;color:var(--aiu-text)}.t-h2{font:500 24px/1.2 var(--aiu-font-ui);letter-spacing:-.02em;color:var(--aiu-text)}.t-h3{font:500 16px/1.3 var(--aiu-font-ui);color:var(--aiu-text)}.t-body{font:400 14px/1.5 var(--aiu-font-ui)}.t-read{font:400 17px/1.65 var(--aiu-font-ui);max-width:68ch}.t-meta{font:400 12px/1.4 var(--aiu-font-ui);color:var(--aiu-text-3)}.t-data{font:400 13px/1.3 var(--aiu-font-mono);font-variant-numeric:tabular-nums;color:var(--aiu-text)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="label">AI Universe design system · specimen v0.1 · proposal, not applied to any app</p>
+  <h1>One family, calm workspaces.</h1>
+  <p style="max-width:62ch">Tokens come from <code class="mono">tokens/aiu-tokens.css</code>. Dark “Oracle” is canonical; “Stage” is the showcase; “Paper” is an optional light theme. Focus any control with the keyboard to see the shared ring.</p>
+
+  <h2>Colour</h2><p>Surfaces step up in tone, never in shadow. Teal light is rationed to focus, selection and one hairline.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+    <div class="sw"><i style="background:var(--aiu-canvas)"></i><span>canvas #011D1C</span></div><div class="sw"><i style="background:var(--aiu-panel)"></i><span>panel #012624</span></div><div class="sw"><i style="background:var(--aiu-raised)"></i><span>raised #003734</span></div><div class="sw"><i style="background:var(--aiu-hover)"></i><span>hover #0A4A46</span></div><div class="sw"><i style="background:var(--aiu-stage)"></i><span>stage #030C10</span></div>
+    <div class="sw"><i style="background:var(--aiu-aqua)"></i><span>aqua #CBFFFC</span></div><div class="sw"><i style="background:var(--aiu-ice)"></i><span>ice #9DDDE0</span></div><div class="sw"><i style="background:var(--aiu-teal)"></i><span>teal #2F9DB6</span></div><div class="sw"><i style="background:var(--aiu-violet)"></i><span>violet #7774BB</span></div>
+    <div class="sw"><i style="background:var(--aiu-ok)"></i><span>ok #5FD6C7</span></div><div class="sw"><i style="background:var(--aiu-warn)"></i><span>warn #E8B84A</span></div><div class="sw"><i style="background:var(--aiu-danger)"></i><span>danger #F2796F</span></div><div class="sw"><i style="background:var(--aiu-info)"></i><span>info #A8ECFF</span></div>
+  </div>
+
+  <h2>Typography</h2><p>Display for showcase and page titles only. Interface and body in Inter. Metadata and data in IBM Plex Mono, tabular.</p>
+  <div class="panel" style="display:grid;gap:14px">
+    <div class="t-display">Display 56</div><div class="t-h1">H1 workspace title 36</div><div class="t-h2">H2 panel title 24</div><div class="t-h3">H3 section 16</div>
+    <div class="t-body">Body 14 / 1.5. Interface copy, descriptions and table cells use this size in compact density.</div>
+    <div class="t-read">Reading 17 / 1.65, measure capped at 68 characters, for Second Brain notes and briefing text. Long copy is never uppercase.</div>
+    <div class="label">Label 11 · uppercase · +0.12em</div><div class="t-meta">Meta 12 · tertiary text, ≥ 4.8:1 on canvas, panel and raised</div><div class="t-data">Data 13 mono · 38.8977°N  77.0365°W · 2026-10-23T09:14Z</div>
+  </div>
+
+  <h2>Buttons and inputs</h2><p>One primary per view. 32 px high (40 comfortable, 44 on touch). Disabled stays readable and says why.</p>
+  <div class="row"><button class="btn primary">Add prompt</button><button class="btn">Secondary</button><button class="btn ghost">Ghost</button><button class="btn danger">Delete…</button><button class="btn" disabled>Disabled</button><button class="btn loading" aria-busy="true">Saving</button></div>
+  <div class="row" style="margin-top:16px;align-items:flex-start">
+    <div class="field"><label class="label" for="a">Title</label><input id="a" placeholder="Name this prompt"><span class="hint">Shown in lists and search.</span></div>
+    <div class="field"><label class="label" for="b">Model</label><input id="b" value="Claude" aria-invalid="true" aria-describedby="be"><span id="be" class="err">✕ Choose one of the listed models.</span></div>
+    <div class="search"><input aria-label="Search" placeholder="Search…"><kbd>/</kbd></div>
+  </div>
+
+  <h2>Navigation</h2><p>Top bar for library-style tools, side rail for workspaces with many areas. Active = white text plus a 2 px aqua edge, never colour alone.</p>
+  <div class="row" style="align-items:flex-start;gap:24px">
+    <nav class="topbar" aria-label="Example top bar" style="flex:1;min-width:300px"><strong style="color:var(--aiu-text)">Prompt Library</strong><a href="#" aria-current="page">Library</a><a href="#">Collections</a><a href="#">Import</a><span class="grow"></span><div class="search" style="width:220px"><input aria-label="Search" placeholder="Search"><kbd>⌘K</kbd></div></nav>
+    <nav class="rail panel" aria-label="Example side rail"><a href="#" aria-current="page">Ask</a><a href="#">Today</a><a href="#">Review</a><a href="#">Sources</a></nav>
+  </div>
+
+  <h2>Status</h2><p>Glyph + word + colour. Never colour alone; never a filled pill over imagery.</p>
+  <div class="row"><span class="status ok">✓ Ready</span><span class="status info">● Syncing</span><span class="status warn">△ Needs review</span><span class="status danger">! Failed</span><span class="status idle">○ Not configured</span></div>
+
+  <h2>Dense table</h2><p>34 px header, 36 px rows, sticky header, numerals tabular and right-aligned, selected row has an aqua edge. For GovCon sources and Hub activity.</p>
+  <div class="panel" style="padding:0;overflow:auto"><table><thead><tr><th scope="col">Source</th><th scope="col">Type</th><th scope="col" style="text-align:right">Items</th><th scope="col">Status</th></tr></thead>
+    <tbody><tr><td>Example feed A</td><td>RSS</td><td class="num">1,204</td><td><span class="status ok">✓ Healthy</span></td></tr><tr aria-selected="true"><td>Example feed B</td><td>API</td><td class="num">318</td><td><span class="status warn">△ Stale</span></td></tr><tr><td>Example feed C</td><td>Upload</td><td class="num">27</td><td><span class="status idle">○ Paused</span></td></tr></tbody></table></div>
+
+  <h2>Dialog, empty, loading, error</h2>
+  <div class="grid">
+    <div class="dialog" role="dialog" aria-labelledby="dt"><h3 id="dt">Delete 3 prompts?</h3><p style="margin:0 0 16px">This cannot be undone. A backup from this morning exists.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost">Cancel</button><button class="btn danger">Delete</button></div></div>
+    <div class="empty"><strong style="color:var(--aiu-text)">No prompts match “raft”.</strong><span>Try fewer words, or clear the filters.</span><button class="btn">Clear filters</button></div>
+    <div class="panel" aria-busy="true" aria-label="Loading"><div class="skel" style="width:60%"></div><div class="skel"></div><div class="skel" style="width:80%"></div><div class="hair"></div></div>
+    <div><div class="banner" role="alert"><span>!</span><div><strong>Couldn’t load the library.</strong><br><span class="t-meta">The local service didn’t answer. Retry, or check it is running.</span></div></div><div class="row" style="margin-top:10px"><button class="btn">Retry</button></div></div>
+  </div>
+
+  <h2>Teal lighting, used sparingly</h2><p>Allowed: focus ring, selection edge, one 2 px activity hairline, a single stage block. Not allowed: waves or glow behind working content.</p>
+  <div class="stageblock"><span class="label">Stage (showcase only)</span><div class="t-h2" style="margin-top:8px">Cinematic surfaces live here, not in the tool.</div></div>
+
+  <h2>Paper (optional light theme)</h2>
+  <div class="paper" data-theme="paper"><div class="t-h3">Briefing title</div><p class="t-read" style="color:var(--aiu-text-2)">Reading-first screens may use Paper. All pairs ≥ 4.8:1. Interactive colour is deep teal <a href="#" style="color:var(--aiu-ice)">like this link</a>.</p><div class="row"><button class="btn primary">Export</button><button class="btn">Cite</button><span class="status ok">✓ Verified</span></div></div>
+</div>
+</body></html>

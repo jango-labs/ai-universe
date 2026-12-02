@@ -1,0 +1,12 @@
+{
+  "name": "personal-ai-hub",
+  "version": "0.1.0-m0",
+  "private": true,
+  "type": "module",
+  "description": "Local, single-user Personal AI Hub (Foundation + Agent 1). Milestone M0.",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "hub": "node src/cli/index.ts",
+    "test": "node --test \"test/*.test.ts\""
+  }
+}

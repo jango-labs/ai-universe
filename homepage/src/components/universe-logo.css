@@ -1,0 +1,9 @@
+.universe-logo{display:block;flex:none;overflow:visible;pointer-events:none}
+.universe-logo-orbit{transform-origin:32px 32px;animation:universe-orbit 18s linear infinite}
+.universe-logo-orbit.reverse{animation-name:universe-orbit-reverse;animation-duration:24s}
+.universe-logo-core{transform-origin:32px 32px;animation:universe-core 5s ease-in-out infinite}
+@keyframes universe-orbit{to{transform:rotate(360deg)}}
+@keyframes universe-orbit-reverse{to{transform:rotate(-360deg)}}
+@keyframes universe-core{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.13);opacity:1}}
+.universe-logo.is-still *{animation:none}
+@media(prefers-reduced-motion:reduce){.universe-logo *{animation:none!important}}

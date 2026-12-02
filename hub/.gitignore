@@ -1,0 +1,9 @@
+node_modules/
+config/hub.config.json
+*.snap
+*.db
+*.db-wal
+*.db-shm
+logs/
+.env
+helper/build/

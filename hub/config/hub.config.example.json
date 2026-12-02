@@ -1,0 +1,9 @@
+{
+  "dataDir": "~/PersonalAIHubData",
+  "backupDir": null,
+  "http": { "host": "127.0.0.1", "port": 8765, "tailscaleAllowedLogins": [], "allowedHosts": [] },
+  "confirmations": { "expiryHours": 24 },
+  "logging": { "transientRetentionDays": 7 },
+  "backup": { "keepDaily": 30 },
+  "keychain": { "service": "PersonalAIHub" }
+}
