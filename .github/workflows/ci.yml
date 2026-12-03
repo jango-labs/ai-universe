@@ -11,7 +11,7 @@ jobs:
     defaults: { run: { working-directory: hub } }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: 24 }
       - run: node --test "test/*.test.ts"
   homepage:
@@ -20,7 +20,7 @@ jobs:
     defaults: { run: { working-directory: homepage } }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         with: { node-version: 24, cache: npm, cache-dependency-path: homepage/package-lock.json }
       - run: npm ci
       - run: npm run typecheck
