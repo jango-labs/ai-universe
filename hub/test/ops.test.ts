@@ -403,7 +403,9 @@ test('the background service file is generated correctly and is valid', () => {
   assert.equal(out.includes('__'), false);
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'plist-')), 'x.plist');
   fs.writeFileSync(f, out);
-  const r = spawnSync('plutil', ['-lint', f], { encoding: 'utf8' });
-  assert.equal(r.status, 0, r.stdout + r.stderr);
+  if (process.platform === 'darwin') {           // plutil (lint) exists only on macOS
+    const r = spawnSync('plutil', ['-lint', f], { encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stdout + r.stderr);
+  }
   assert.match(out, /<key>KeepAlive<\/key><true\/>/);
 });
