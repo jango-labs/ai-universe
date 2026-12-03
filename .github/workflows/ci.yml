@@ -5,8 +5,8 @@ on:
 permissions: { contents: read }
 jobs:
   hub:
-    # The Hub targets macOS (Keychain, EventKit helper); its tests are verified on macOS only.
-    runs-on: macos-latest
+    # The Hub targets macOS; that run is in macos.yml. Linux gives pull requests a fast check.
+    runs-on: ubuntu-latest
     timeout-minutes: 20
     defaults: { run: { working-directory: hub } }
     steps:
