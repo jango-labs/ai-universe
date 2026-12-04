@@ -1,4 +1,6 @@
 version: 2
+# Minor and patch updates arrive as one grouped pull request per ecosystem and directory;
+# GitHub Actions updates arrive as one grouped pull request. Every update must pass the required checks.
 updates:
   - package-ecosystem: npm
     directory: "/homepage"
@@ -6,4 +8,12 @@ updates:
     open-pull-requests-limit: 5
     ignore:
       - { dependency-name: "*", update-types: ["version-update:semver-major"] }   # majors are reviewed by hand
-  - { package-ecosystem: github-actions, directory: "/", schedule: { interval: weekly } }
+    groups:
+      npm-homepage-minor-and-patch:
+        update-types: [minor, patch]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly }
+    groups:
+      github-actions:
+        patterns: ["*"]
