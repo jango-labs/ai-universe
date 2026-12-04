@@ -34,3 +34,8 @@ npm test           # public-data schema and leak tests, portal tests
 ```
 
 The optional owner portal (`npm run portal`) needs its own configuration — see [homepage/docs/PORTAL.md](homepage/docs/PORTAL.md). Keep it on loopback or behind a private network.
+
+## Validated installation
+
+- **Platforms:** macOS 26 on Apple silicon (operational platform). Linux: test suites and demo mode run in CI; the background service (launchd, Keychain, EventKit) is macOS-only. Windows: not supported.
+- **Last validated:** 2026-12-04, fresh clone on macOS: Hub 445/445 tests, synthetic demo starts and serves; homepage type-check, 20/20 tests, build. Linux CI runs the same suites on every pull request.
