@@ -3,7 +3,7 @@ name: macOS
 # Runner investigation (2026-12-04): for this organization the GitHub-hosted Intel images (macos-15-intel,
 # macos-26-intel) pick up jobs within seconds, while the Apple-silicon pool (macos-latest = macos-26 arm64,
 # macos-15) leaves jobs queued until they time out. The image is therefore pinned to macos-26-intel.
-# Apple-silicon can be tried on demand (input "arm64"); it is not scheduled, to avoid jobs waiting in a queue.
+# Apple silicon is attempted once a week and on demand (input "arm64"); a queued job costs nothing and blocks nothing.
 # Free on public repositories (standard runners only). Runs weekly and on demand.
 on:
   schedule:
@@ -26,7 +26,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        image: ${{ fromJSON(inputs.arm64 && '["macos-26-intel","macos-26"]' || '["macos-26-intel"]') }}
+        # Intel always; Apple silicon on the weekly schedule (the outstanding validation) or when requested.
+        image: ${{ fromJSON((github.event_name == 'schedule' || inputs.arm64) && '["macos-26-intel","macos-26"]' || '["macos-26-intel"]') }}
     runs-on: ${{ matrix.image }}
     timeout-minutes: 30
     defaults: { run: { working-directory: hub } }
