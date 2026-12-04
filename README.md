@@ -2,13 +2,26 @@
 
 **A private, multi-agent AI ecosystem for everyday life: one orchestrator, ten specialist agents, one safety checkpoint, and the owner always in control.**
 
-![Status: Beta](https://img.shields.io/badge/status-beta-blue) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Hub tests: 445 passing](https://img.shields.io/badge/hub%20tests-445%20passing-brightgreen)
+![operational: in daily use](https://img.shields.io/badge/operational-in%20daily%20use-2f6f9f) ![public release: 1.0.0-rc.1 community edition](https://img.shields.io/badge/public%20release-1.0.0--rc.1%20community%20edition-1f6feb) ![License: MIT](https://img.shields.io/badge/license-MIT-green) ![Hub tests: 445 passing](https://img.shields.io/badge/hub%20tests-445%20passing-brightgreen)
 
 ![Personal AI Hub dashboard with synthetic demo data](docs/screenshots/hub-home.png)
 
 > All screenshots show the real application running in **demo mode with synthetic data** (`node hub/scripts/demo.ts`). No personal calendar, email, health or financial data appears anywhere in this repository.
 
 ---
+
+## Maturity
+
+| Aspect | Assessment |
+|---|---|
+| **Operational maturity** | **Operational, in daily use.** The Hub and the owner portal run continuously as background services on the author's Mac (uninterrupted since 2026-11-12 at assessment); the Claude apps use the Hub through its MCP bridge. |
+| **Public edition** | **Community Edition.** Complete Hub and homepage source with a synthetic-data demo mode. No personal data. |
+| **Public release** | **1.0.0-rc.1, release candidate.** |
+| **Supported platforms** | macOS 26 on Apple silicon (operational platform). Linux: test suites and demo mode run in CI; the background service (launchd, Keychain, EventKit) is macOS-only. Windows: not supported. |
+| **Validation** | 2026-12-04, fresh clone on macOS: Hub 445/445 tests, synthetic demo starts and serves; homepage type-check, 20/20 tests, build. Linux CI runs the same suites on every pull request. |
+| **Before a stable 1.0.0** | Install the background service from this repository on a clean macOS account (not possible on the author's machine without disturbing the running instance). macOS CI once hosted macOS runners are available to the organisation. |
+
+Operational maturity describes the author's own installation; public release maturity describes this repository.
 
 ## Executive overview
 
@@ -20,8 +33,8 @@ This repository contains:
 
 | Folder | What it is | Status |
 |---|---|---|
-| [`hub/`](hub/) | **Personal AI Hub**: Orchestrator, ten agents, Gateway, shared services, dashboard, MCP bridge for the Claude apps | Beta. In daily use by its author on one Mac; this public edition adds a synthetic demo mode |
-| [`homepage/`](homepage/) | **AI Universe homepage**: the public-facing showcase of the ecosystem (React + hand-written WebGL shaders), plus an optional owner portal (password + passkey sign-in, app launcher) | Beta; not deployed publicly |
+| [`hub/`](hub/) | **Personal AI Hub**: Orchestrator, ten agents, Gateway, shared services, dashboard, MCP bridge for the Claude apps | In daily use by its author on one Mac. Public: 1.0.0-rc.1 community edition with a synthetic demo mode |
+| [`homepage/`](homepage/) | **AI Universe homepage**: the public-facing showcase of the ecosystem (React + hand-written WebGL shaders), plus an optional owner portal (password + passkey sign-in, app launcher) | Runs privately as the owner portal; not deployed publicly. Public: 1.0.0-rc.1 |
 
 The other members of the ecosystem live in their own repositories (see [Related projects](#related-projects)).
 
